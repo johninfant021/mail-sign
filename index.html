@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Signature - Modern</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Calibri', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            width: 100%;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn-copy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-copy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-email {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        .btn-email:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+        }
+        .signature-preview {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+            display: flex;
+            justify-content: center;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        .toast.show {
+            display: block;
+        }
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Action Buttons -->
+        <div class="button-group">
+            <button class="btn btn-copy" onclick="copySignature()">
+                <span>📋</span> Copy Signature
+            </button>
+            <button class="btn btn-email" onclick="attachToEmail()">
+                <span>✉️</span> Attach to Email
+            </button>
+        </div>
+
+        <!-- Signature Preview -->
+        <div id="signatureContent" class="signature-preview">
+            <!-- CHANGED: Applied strict pixel widths to tables and cells instead of percentages -->
+            <table cellpadding="0" cellspacing="0" border="0" width="450" style="font-family: Calibri, Helvetica, sans-serif; width: 450px; background-color: #ffffff;">
+              <tr>
+                <!-- Left Section: 240px -->
+                <td valign="top" width="240" style="width: 240px; padding-right: 12px; text-align: left;">
+                  <table cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td style="font-family: Calibri, Helvetica, sans-serif; font-size: 18px; font-weight: bold; color: #1a1a1a; letter-spacing: 0.5px;">
+                        Johnson
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="font-family: Calibri, Helvetica, sans-serif; font-size: 12px; color: #666666; padding-top: 2px; padding-bottom: 8px;">
+                        Director
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <table cellpadding="0" cellspacing="0" border="0" style="width: 100%;">
+                          <tr>
+                            <td style="padding-bottom: 4px;">
+                              <table cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                  <td style="padding-right: 6px; text-align: center; font-size: 12px;">📞</td>
+                                  <td><a href="tel:+918754322103" style="font-family: Calibri, Helvetica, sans-serif; font-size: 11px; color: #1a1a1a; text-decoration: none; font-weight: 600;">+91 87543 22103</a></td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td style="padding-bottom: 8px;">
+                              <table cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                  <td style="padding-right: 6px; text-align: center; font-size: 12px;">✉️</td>
+                                  <td><a href="mailto:info@jisconsultancy.com" style="font-family: Calibri, Helvetica, sans-serif; font-size: 11px; color: #1a1a1a; text-decoration: none; font-weight: 600;">info@jisconsultancy.com</a></td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <table cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                  <td style="padding-right: 6px; text-align: center; font-size: 12px;">🌐</td>
+                                  <td><a href="https://www.jisconsultancy.com" target="_blank" style="font-family: Calibri, Helvetica, sans-serif; font-size: 11px; color: #0056b3; text-decoration: none; font-weight: 600;">www.jisconsultancy.com</a></td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+
+                <!-- Divider: 2px -->
+                <td width="2" style="width: 2px; background-color: #d4d4d4; font-size: 1px; line-height: 1px;">&nbsp;</td>
+
+                <!-- Right Section: 208px -->
+                <td valign="top" width="208" style="width: 208px; padding-left: 12px; text-align: center;">
+                  <table cellpadding="0" cellspacing="0" border="0" style="width: 100%; text-align: center;">
+                    <tr>
+                      <td style="padding-bottom: 4px; text-align: center;">
+                        <a href="https://www.jisconsultancy.com" target="_blank" style="text-decoration: none;">
+                          <img src="./Jis logo.png" alt="Company Logo" width="100" style="display: inline-block; border: none; max-width: 100px;">
+                        </a>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="text-align: center; padding-top: 2px;">
+                        <table cellpadding="0" cellspacing="0" border="0" style="display: inline-table; margin: 0 auto;">
+                          <tr>
+                            <td style="padding-right: 8px;">
+                              <a href="https://linkedin.com/in/[profile]" target="_blank" style="text-decoration: none;">
+                                <img src="https://img.icons8.com/ios-filled/50/0077b5/linkedin.png" alt="LinkedIn" width="22" height="22" style="display: block; border: none;">
+                              </a>
+                            </td>
+                            <td style="padding-left: 8px;">
+                              <a href="https://instagram.com/[profile]" target="_blank" style="text-decoration: none;">
+                                <img src="https://img.icons8.com/ios-filled/50/E1306C/instagram-new.png" alt="Instagram" width="22" height="22" style="display: block; border: none;">
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        function copySignature() {
+            const signatureContent = document.getElementById('signatureContent');
+            const range = document.createRange();
+            range.selectNodeContents(signatureContent);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            
+            try {
+                document.execCommand('copy');
+                showToast('✅ Signature copied to clipboard!');
+            } catch (err) {
+                showToast('Failed to copy signature');
+            }
+            selection.removeAllRanges();
+        }
+
+        function attachToEmail() {
+            const signatureContent = document.getElementById('signatureContent');
+            const emailBody = signatureContent.innerText;
+            const subject = 'My Professional Signature';
+            const mailtoLink = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            window.location.href = mailtoLink;
+            showToast('Opening email client...');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
